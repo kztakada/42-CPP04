@@ -2,21 +2,19 @@
 
 #include "Display.hpp"
 
-const char *Cat::thisClassName = "Cat";
 static const TextColor classColor = BLUE;
 
-Cat::Cat() : Animal(), _brain(new Brain()) {
-    type = "Cat";
-    Display::call(thisClassName, "Default Constructor", classColor);
+Cat::Cat() : Animal("Cat"), _brain(new Brain()) {
+    Display::call(this->type, "Default Constructor", classColor);
 }
 
 Cat::~Cat() {
     delete _brain;
-    Display::call(thisClassName, "Destructor", classColor);
+    Display::call(this->type, "Destructor", classColor);
 }
 
 Cat::Cat(Cat const &other) : Animal(other), _brain(new Brain(*other._brain)) {
-    Display::call(thisClassName, "Copy Constructor", classColor);
+    Display::call(this->type, "Copy Constructor", classColor);
 }
 
 Cat &Cat::operator=(Cat const &other) {
@@ -25,54 +23,49 @@ Cat &Cat::operator=(Cat const &other) {
         delete _brain;
         _brain = new Brain(*other._brain);
     }
-    Display::call(thisClassName, "Copy Assignment Operator", classColor);
+    Display::call(this->type, "Copy Assignment Operator", classColor);
     return *this;
 }
 
 void Cat::makeSound() const {
-    Display::call(thisClassName, "makeSound()", classColor);
+    Display::call(this->type, "makeSound()", classColor);
     std::cout << "Nyaa!" << std::endl;
 }
 
 void Cat::memorizeIdea(const std::string &idea) {
     if (_brain == NULL) {
-        Display::printColored(std::string(thisClassName) +
-                                  ": Brain is NULL. Cannot memorize idea.",
-            classColor);
+        Display::printColored(
+            this->type + ": Brain is NULL. Cannot memorize idea.", classColor);
         return;
     }
 
     if (_brain->memorizeIdea(idea)) {
         Display::printColored(
-            std::string(thisClassName) + ": Idea memorized: " + idea,
-            classColor);
+            this->type + ": Idea memorized: " + idea, classColor);
     } else {
         Display::printColored(
-            std::string(thisClassName) + ": Failed to memorize idea: " + idea,
-            classColor);
+            this->type + ": Failed to memorize idea: " + idea, classColor);
     }
 }
 
 void Cat::forgetIdea(const std::string &idea) {
     if (_brain == NULL) {
         Display::printColored(
-            std::string(thisClassName) + ": Brain is NULL. Cannot forget idea.",
-            classColor);
+            this->type + ": Brain is NULL. Cannot forget idea.", classColor);
         return;
     }
 
     _brain->forgetIdea(idea);
-    Display::printColored(
-        std::string(thisClassName) + ": Idea forgotten: " + idea, classColor);
+    Display::printColored(this->type + ": Idea forgotten: " + idea, classColor);
 }
 
-std::string Cat::getNextIdea() {
+const std::string &Cat::getNextIdea() const {
     if (_brain == NULL) {
-        Display::printColored(std::string(thisClassName) +
-                                  ": Brain is NULL. Cannot get next idea.",
-            classColor);
-        return std::string("");
+        Display::printColored(
+            this->type + ": Brain is NULL. Cannot get next idea.", classColor);
+        static const std::string emptyString = "";
+        return emptyString;
     }
-    Display::call(thisClassName, "getNextIdea()", classColor);
+    Display::call(this->type, "getNextIdea()", classColor);
     return _brain->getNextIdea();
 }

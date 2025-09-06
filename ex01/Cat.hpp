@@ -14,11 +14,10 @@ class Cat : public Animal {
     void makeSound() const;
     void memorizeIdea(const std::string &idea);
     void forgetIdea(const std::string &idea);
-    std::string getNextIdea();
+    const std::string &getNextIdea() const;
 
    private:
     Brain *_brain;
-    static const char *thisClassName;
 };
 
 #endif /* CAT_HPP */

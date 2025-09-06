@@ -13,7 +13,7 @@ class Brain {
     int getFreeSpaceSize() const;
     bool memorizeIdea(const std::string &idea);
     void forgetIdea(const std::string &idea);
-    std::string getNextIdea();
+    const std::string &getNextIdea();
 
    private:
     static const int _maxIdeas = 100;

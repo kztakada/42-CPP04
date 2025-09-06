@@ -70,15 +70,17 @@ bool Brain::memorizeIdea(const std::string &idea) {
     return false;  // No empty slot available
 }
 
-std::string Brain::getNextIdea() {
+const std::string &Brain::getNextIdea() {
     Display::call(thisClassName, "getNextIdea()", classColor);
     if (getFreeSpaceSize() == _maxIdeas) {
         Display::printColored("No ideas stored in the brain.", classColor);
-        return std::string("");
+        static const std::string emptyString = "";
+        return emptyString;
     }
     if (_iterator >= _maxIdeas || _ideas[_iterator].empty()) {
         _iterator = 0;
-        return std::string("");
+        static const std::string emptyString = "";
+        return emptyString;
     }
     return _ideas[_iterator++];
 }

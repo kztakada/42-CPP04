@@ -6,18 +6,16 @@
 class WrongAnimal {
    public:
     WrongAnimal();
+    WrongAnimal(std::string const &type);
     virtual ~WrongAnimal();
     WrongAnimal(WrongAnimal const &other);
     WrongAnimal &operator=(WrongAnimal const &other);
 
-    std::string getType() const;
+    const std::string &getType() const;
     void makeSound() const;
 
    protected:
     std::string type;
-
-   private:
-    static const char *thisClassName;
 };
 
 #endif /* WRONGANIMAL_HPP */
