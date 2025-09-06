@@ -35,39 +35,34 @@ void Dog::makeSound() const {
 void Dog::memorizeIdea(const std::string &idea) {
     if (_brain == NULL) {
         Display::printColored(
-            std::string(this->type) + ": Brain is NULL. Cannot memorize idea.",
-            classColor);
+            this->type + ": Brain is NULL. Cannot memorize idea.", classColor);
         return;
     }
 
     if (_brain->memorizeIdea(idea)) {
         Display::printColored(
-            std::string(this->type) + ": Idea memorized: " + idea, classColor);
+            this->type + ": Idea memorized: " + idea, classColor);
     } else {
         Display::printColored(
-            std::string(this->type) + ": Failed to memorize idea: " + idea,
-            classColor);
+            this->type + ": Failed to memorize idea: " + idea, classColor);
     }
 }
 
 void Dog::forgetIdea(const std::string &idea) {
     if (_brain == NULL) {
         Display::printColored(
-            std::string(this->type) + ": Brain is NULL. Cannot forget idea.",
-            classColor);
+            this->type + ": Brain is NULL. Cannot forget idea.", classColor);
         return;
     }
 
     _brain->forgetIdea(idea);
-    Display::printColored(
-        std::string(this->type) + ": Idea forgotten: " + idea, classColor);
+    Display::printColored(this->type + ": Idea forgotten: " + idea, classColor);
 }
 
 const std::string &Dog::getNextIdea() const {
     if (_brain == NULL) {
         Display::printColored(
-            std::string(this->type) + ": Brain is NULL. Cannot get next idea.",
-            classColor);
+            this->type + ": Brain is NULL. Cannot get next idea.", classColor);
         static const std::string emptyString = "";
         return emptyString;
     }
