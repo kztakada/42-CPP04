@@ -1,9 +1,10 @@
 #include "Display.hpp"
 static std::string getColorCode(TextColor color);
 
-void Display::call(const char* callBy, const char* callTo, TextColor color) {
-    if (callBy == NULL || callTo == NULL)
-        return;
+void Display::call(
+    const std::string& callBy, const char* callTo, TextColor color) {
+    if (callTo == NULL)
+        callTo = "";
     std::cout << getColorCode(color) << callBy << " " << callTo << " called."
               << getColorCode(DEFAULT) << std::endl;
 }

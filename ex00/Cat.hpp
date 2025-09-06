@@ -11,9 +11,6 @@ class Cat : public Animal {
     Cat &operator=(Cat const &other);
 
     void makeSound() const;
-
-   private:
-    static const char *thisClassName;
 };
 
 #endif /* CAT_HPP */

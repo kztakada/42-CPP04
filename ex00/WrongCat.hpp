@@ -11,9 +11,6 @@ class WrongCat : public WrongAnimal {
     WrongCat &operator=(WrongCat const &other);
 
     void makeSound() const;
-
-   private:
-    static const char *thisClassName;
 };
 
 #endif /* WRONGCAT_HPP */

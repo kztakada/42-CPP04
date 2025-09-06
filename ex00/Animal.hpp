@@ -6,18 +6,16 @@
 class Animal {
    public:
     Animal();
+    Animal(std::string const &type);
     virtual ~Animal();
     Animal(Animal const &other);
     Animal &operator=(Animal const &other);
 
-    std::string getType() const;
+    const std::string &getType() const;
     virtual void makeSound() const;
 
    protected:
     std::string type;
-
-   private:
-    static const char *thisClassName;
 };
 
 #endif /* ANIMAL_HPP */

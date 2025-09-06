@@ -2,29 +2,27 @@
 
 #include "Display.hpp"
 
-const char *Dog::thisClassName = "Dog";
 static const TextColor classColor = YELLOW;
 
-Dog::Dog() : Animal() {
-    type = "Dog";
-    Display::call(thisClassName, "Default Constructor", classColor);
+Dog::Dog() : Animal("Dog") {
+    Display::call(this->type, "Default Constructor", classColor);
 }
 
-Dog::~Dog() { Display::call(thisClassName, "Destructor", classColor); }
+Dog::~Dog() { Display::call(this->type, "Destructor", classColor); }
 
 Dog::Dog(Dog const &other) : Animal(other) {
-    Display::call(thisClassName, "Copy Constructor", classColor);
+    Display::call(this->type, "Copy Constructor", classColor);
 }
 
 Dog &Dog::operator=(Dog const &other) {
     if (this != &other) {
         Animal::operator=(other);
     }
-    Display::call(thisClassName, "Copy Assignment Operator", classColor);
+    Display::call(this->type, "Copy Assignment Operator", classColor);
     return *this;
 }
 
 void Dog::makeSound() const {
-    Display::call(thisClassName, "makeSound()", classColor);
+    Display::call(this->type, "makeSound()", classColor);
     std::cout << "Wan!" << std::endl;
 }
