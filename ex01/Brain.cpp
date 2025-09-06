@@ -5,7 +5,7 @@
 const char *Brain::thisClassName = "Brain";
 static const TextColor classColor = CYAN;
 
-Brain::Brain() : _iterator(0), _ideas() {
+Brain::Brain() : _ideas(), _iterator(0) {
     Display::call(thisClassName, "Default Constructor", classColor);
 }
 
@@ -42,27 +42,43 @@ int Brain::getFreeSpaceSize() const {
     return count;
 }
 
+static bool hasIdea(
+    const std::string ideas[], int size, const std::string &idea) {
+    for (int i = 0; i < size; ++i) {
+        if (ideas[i] == idea) {
+            return true;
+        }
+    }
+    return false;
+}
+
 bool Brain::memorizeIdea(const std::string &idea) {
     Display::call(thisClassName, "memorizeIdea()", classColor);
+    if (idea.empty())
+        return true;  // Ignore empty ideas
+    if (hasIdea(_ideas, _maxIdeas, idea))
+        return true;  // Idea already exists
+
     for (int i = 0; i < _maxIdeas; ++i) {
         if (_ideas[i].empty()) {
             _ideas[i] = idea;
             return true;
         }
     }
-    Display::printColored("Brain is full. Cannot memorize new idea.", RED);
+    Display::printColored(
+        "Brain is full. Cannot memorize new idea.", classColor);
     return false;  // No empty slot available
 }
 
 std::string Brain::getNextIdea() {
     Display::call(thisClassName, "getNextIdea()", classColor);
     if (getFreeSpaceSize() == _maxIdeas) {
-        Display::printColored("No ideas stored in the brain.", RED);
-        return "";
+        Display::printColored("No ideas stored in the brain.", classColor);
+        return std::string("");
     }
     if (_iterator >= _maxIdeas || _ideas[_iterator].empty()) {
         _iterator = 0;
-        return "";
+        return std::string("");
     }
     return _ideas[_iterator++];
 }

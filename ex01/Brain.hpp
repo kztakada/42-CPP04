@@ -16,9 +16,9 @@ class Brain {
     std::string getNextIdea();
 
    private:
-    int _iterator;
     static const int _maxIdeas = 100;
     std::string _ideas[_maxIdeas];
+    int _iterator;
     static const char *thisClassName;
 };
 

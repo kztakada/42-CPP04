@@ -14,7 +14,10 @@ class Display {
         const std::string& message, TextColor color = DEFAULT);
 
    private:
-    Display();
+    Display();                           // = delete;
+    ~Display();                          // = delete;
+    Display(const Display&);             // = delete;
+    Display& operator=(const Display&);  // = delete;
 };
 
 #endif /* DISPLAY_HPP */

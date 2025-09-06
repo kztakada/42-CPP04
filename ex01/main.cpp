@@ -137,6 +137,14 @@ void testAnimalArray() {
             animals[i] = new Cat();
         }
     }
+    // getType test
+    for (int i = 0; i < ARRAY_SIZE; ++i) {
+        if (i < ARRAY_SIZE / 2) {
+            assert(animals[i]->getType() == "Dog");
+        } else {
+            assert(animals[i]->getType() == "Cat");
+        }
+    }
 
     // Make sounds
     for (int i = 0; i < ARRAY_SIZE; ++i) {
@@ -151,37 +159,100 @@ void testAnimalArray() {
     Display::printColored("Animal array test completed.", GREEN);
 }
 
-void testDeepCopy() {
+void testDogDeepCopy() {
     Dog* dog1 = new Dog();
     dog1->memorizeIdea("Chase the cat");
     dog1->memorizeIdea("Fetch the ball");
 
     Dog dog2 = *dog1;  // Copy constructor
+    Dog dog3(*dog1);   // Another copy constructor test
 
     assert(dog1->getNextIdea() == "Chase the cat");
     assert(dog2.getNextIdea() == "Chase the cat");
+    assert(dog3.getNextIdea() == "Chase the cat");
     assert(dog1->getNextIdea() == "Fetch the ball");
     assert(dog2.getNextIdea() == "Fetch the ball");
+    assert(dog3.getNextIdea() == "Fetch the ball");
     assert(dog1->getNextIdea() == "");
     assert(dog2.getNextIdea() == "");
+    assert(dog3.getNextIdea() == "");
 
     dog2.forgetIdea("Chase the cat");
     dog2.forgetIdea("Fetch the ball");
     dog2.memorizeIdea("Bark at the mailman");
     dog2.memorizeIdea("Dig a hole");
 
+    dog3.forgetIdea("Chase the cat");
+    dog3.forgetIdea("Fetch the ball");
+    dog3.memorizeIdea("Play dead");
+    dog3.memorizeIdea("Roll over");
+
     assert(dog1->getNextIdea() == "Chase the cat");
     assert(dog2.getNextIdea() == "Bark at the mailman");
+    assert(dog3.getNextIdea() == "Play dead");
     assert(dog1->getNextIdea() == "Fetch the ball");
     assert(dog2.getNextIdea() == "Dig a hole");
+    assert(dog3.getNextIdea() == "Roll over");
     assert(dog1->getNextIdea() == "");
     assert(dog2.getNextIdea() == "");
+    assert(dog3.getNextIdea() == "");
 
     delete dog1;
 
     assert(dog2.getNextIdea() == "Bark at the mailman");
     assert(dog2.getNextIdea() == "Dig a hole");
     assert(dog2.getNextIdea() == "");
+    assert(dog3.getNextIdea() == "Play dead");
+    assert(dog3.getNextIdea() == "Roll over");
+    assert(dog3.getNextIdea() == "");
+}
+
+void testCatDeepCopy() {
+    Cat* cat1 = new Cat();
+    cat1->memorizeIdea("Chase the mouse");
+    cat1->memorizeIdea("Climb the tree");
+
+    Cat cat2 = *cat1;  // Copy constructor
+    Cat cat3(*cat1);   // Another copy constructor test
+
+    assert(cat1->getNextIdea() == "Chase the mouse");
+    assert(cat2.getNextIdea() == "Chase the mouse");
+    assert(cat3.getNextIdea() == "Chase the mouse");
+    assert(cat1->getNextIdea() == "Climb the tree");
+    assert(cat2.getNextIdea() == "Climb the tree");
+    assert(cat3.getNextIdea() == "Climb the tree");
+    assert(cat1->getNextIdea() == "");
+    assert(cat2.getNextIdea() == "");
+    assert(cat3.getNextIdea() == "");
+
+    cat2.forgetIdea("Chase the mouse");
+    cat2.forgetIdea("Climb the tree");
+    cat2.memorizeIdea("Nap in the sun");
+    cat2.memorizeIdea("Scratch the furniture");
+
+    cat3.forgetIdea("Chase the mouse");
+    cat3.forgetIdea("Climb the tree");
+    cat3.memorizeIdea("Purr loudly");
+    cat3.memorizeIdea("Knock things off the table");
+
+    assert(cat1->getNextIdea() == "Chase the mouse");
+    assert(cat2.getNextIdea() == "Nap in the sun");
+    assert(cat3.getNextIdea() == "Purr loudly");
+    assert(cat1->getNextIdea() == "Climb the tree");
+    assert(cat2.getNextIdea() == "Scratch the furniture");
+    assert(cat3.getNextIdea() == "Knock things off the table");
+    assert(cat1->getNextIdea() == "");
+    assert(cat2.getNextIdea() == "");
+    assert(cat3.getNextIdea() == "");
+
+    delete cat1;
+
+    assert(cat2.getNextIdea() == "Nap in the sun");
+    assert(cat2.getNextIdea() == "Scratch the furniture");
+    assert(cat2.getNextIdea() == "");
+    assert(cat3.getNextIdea() == "Purr loudly");
+    assert(cat3.getNextIdea() == "Knock things off the table");
+    assert(cat3.getNextIdea() == "");
 }
 
 int main() {
@@ -204,6 +275,10 @@ int main() {
     std::cout << "-------------------------------------" << std::endl;
     testAnimalArray();
     std::cout << "-------------------------------------" << std::endl;
-    testDeepCopy();
+    testDogDeepCopy();
+    std::cout << "-------------------------------------" << std::endl;
+    testCatDeepCopy();
+    std::cout << "-------------------------------------" << std::endl;
+    Display::printColored("All tests passed successfully.", GREEN);
     return 0;
 }
