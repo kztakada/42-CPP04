@@ -3,7 +3,6 @@ NAME			=	ex02.out
 CXX				=	c++
 CXXFLAGS		=	-Wall -Wextra -Werror -std=c++98
 
-# SRCS			=	$(wildcard *.cpp)
 SRCS			=	main.cpp AAnimal.cpp Animal.cpp Dog.cpp Cat.cpp WrongAnimal.cpp WrongCat.cpp Brain.cpp Display.cpp
 
 OBJS_PATH		=	objs/

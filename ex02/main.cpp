@@ -10,14 +10,15 @@
 #include "WrongAnimal.hpp"
 #include "WrongCat.hpp"
 
-void testSubjectCase() {
+void testSubjectCase()
+{
     // const AAnimal* meta = new AAnimal();
-    const AAnimal* j = new Dog();
-    const AAnimal* i = new Cat();
+    const AAnimal *j = new Dog();
+    const AAnimal *i = new Cat();
 
     std::cout << j->getType() << " " << std::endl;
     std::cout << i->getType() << " " << std::endl;
-    i->makeSound();  // will output the cat sound!
+    i->makeSound(); // will output the cat sound!
     j->makeSound();
     // meta->makeSound();
 
@@ -26,20 +27,22 @@ void testSubjectCase() {
     delete i;
 }
 
-void testWrongSubjectCase() {
-    const WrongAnimal* meta = new WrongAnimal();
-    const WrongAnimal* i = new WrongCat();
+void testWrongSubjectCase()
+{
+    const WrongAnimal *meta = new WrongAnimal();
+    const WrongAnimal *i = new WrongCat();
 
     std::cout << i->getType() << " " << std::endl;
-    i->makeSound();  // will output the cat sound?
+    i->makeSound(); // will output the cat sound?
     meta->makeSound();
 
     delete meta;
     delete i;
 }
 
-void testAnimalOrthodoxCanonicalForm() {
-    const std::string TYPE_STR = "";
+void testAnimalOrthodoxCanonicalForm()
+{
+    const std::string TYPE_STR = "Animal";
 
     Animal animal1;
     Animal animal2;
@@ -56,6 +59,7 @@ void testAnimalOrthodoxCanonicalForm() {
 
     // Test copy assignment operator
     animal2 = animal1;
+    assert(animal2.getType() == animal1.getType());
     animal2.makeSound();
 
     // Assert that the objects are equal
@@ -67,7 +71,8 @@ void testAnimalOrthodoxCanonicalForm() {
     animal3.makeSound();
     Display::printColored("Orthodox Canonical Form tests passed.", GREEN);
 }
-void testCatOrthodoxCanonicalForm() {
+void testCatOrthodoxCanonicalForm()
+{
     const std::string TYPE_STR = "Cat";
 
     Cat cat1;
@@ -85,6 +90,7 @@ void testCatOrthodoxCanonicalForm() {
 
     // Test copy assignment operator
     cat2 = cat1;
+    assert(cat2.getType() == cat1.getType());
     cat2.makeSound();
 
     // Assert that the objects are equal
@@ -96,7 +102,8 @@ void testCatOrthodoxCanonicalForm() {
     cat3.makeSound();
     Display::printColored("Orthodox Canonical Form tests passed.", GREEN);
 }
-void testDogOrthodoxCanonicalForm() {
+void testDogOrthodoxCanonicalForm()
+{
     const std::string TYPE_STR = "Dog";
 
     Dog dog1;
@@ -111,14 +118,15 @@ void testDogOrthodoxCanonicalForm() {
 
     // Test copy constructor
     Dog dog4(dog1);
-    dog4.makeSound();
 
     // Test copy assignment operator
     dog2 = dog1;
+    assert(dog2.getType() == dog1.getType());
+    dog2.makeSound();
 
     // Assert that the objects are equal
     assert(dog1.getType() == dog4.getType());
-    dog2.makeSound();
+    dog4.makeSound();
 
     // Assert that the default constructed object is in a valid state
     assert(dog3.getType() == TYPE_STR);
@@ -126,50 +134,111 @@ void testDogOrthodoxCanonicalForm() {
     Display::printColored("Orthodox Canonical Form tests passed.", GREEN);
 }
 
-void testAAnimalArray() {
+void testBrainOrthodoxCanonicalForm()
+{
+    const std::string TEST_WORD = "Test idea";
+    const std::string TEST_WORD2 = "Test idea2";
+    Brain brain1;
+    Brain brain2;
+
+    assert(brain1.getFreeSpaceSize() == 100);
+    assert(brain1.getNextIdea() == "");
+    assert(brain1.memorizeIdea(TEST_WORD) == true);
+    assert(brain1.getNextIdea() == TEST_WORD);
+    assert(brain1.getNextIdea() == "");
+    assert(brain1.getFreeSpaceSize() == 99);
+    assert(brain1.memorizeIdea(TEST_WORD) == true);
+    assert(brain1.getFreeSpaceSize() == 99);
+    assert(brain1.memorizeIdea(TEST_WORD2) == true);
+    assert(brain1.getFreeSpaceSize() == 98);
+
+    assert(brain2.getFreeSpaceSize() == 100);
+    assert(brain2.getNextIdea() == "");
+    // Test default constructor
+    Brain brain3;
+
+    assert(brain3.getFreeSpaceSize() == 100);
+    assert(brain3.getNextIdea() == "");
+
+    // Test copy constructor
+    Brain brain4(brain1);
+
+    assert(brain4.getFreeSpaceSize() == 98);
+    assert(brain4.getNextIdea() == TEST_WORD);
+    assert(brain4.getNextIdea() == TEST_WORD2);
+    assert(brain4.getNextIdea() == "");
+    // Test copy assignment operator
+    brain2 = brain1;
+
+    assert(brain2.getFreeSpaceSize() == 98);
+    assert(brain2.getNextIdea() == TEST_WORD);
+    assert(brain2.getNextIdea() == TEST_WORD2);
+    assert(brain2.getNextIdea() == "");
+
+    brain1.forgetIdea(TEST_WORD);
+    assert(brain1.getFreeSpaceSize() == 99);
+    assert(brain1.getNextIdea() == TEST_WORD2);
+    assert(brain1.getNextIdea() == "");
+
+    Display::printColored("Brain Orthodox Canonical Form tests passed.", GREEN);
+}
+
+void testAAnimalArray()
+{
     const int ARRAY_SIZE = 10;
-    AAnimal* animals[ARRAY_SIZE];
+    AAnimal *animals[ARRAY_SIZE];
 
     // Create half Dogs and half Cats
-    for (int i = 0; i < ARRAY_SIZE; ++i) {
-        if (i < ARRAY_SIZE / 2) {
+    for (int i = 0; i < ARRAY_SIZE; ++i)
+    {
+        if (i < ARRAY_SIZE / 2)
+        {
             animals[i] = new Dog();
-        } else {
+        }
+        else
+        {
             animals[i] = new Cat();
         }
     }
     // getType test
-    for (int i = 0; i < ARRAY_SIZE; ++i) {
-        if (i < ARRAY_SIZE / 2) {
+    for (int i = 0; i < ARRAY_SIZE; ++i)
+    {
+        if (i < ARRAY_SIZE / 2)
+        {
             assert(animals[i]->getType() == "Dog");
             assert(animals[i]->AAnimal::getType() == "Dog");
-        } else {
+        }
+        else
+        {
             assert(animals[i]->getType() == "Cat");
             assert(animals[i]->AAnimal::getType() == "Cat");
         }
     }
 
     // Make sounds
-    for (int i = 0; i < ARRAY_SIZE; ++i) {
+    for (int i = 0; i < ARRAY_SIZE; ++i)
+    {
         animals[i]->makeSound();
-        animals[i]->AAnimal::makeSound();  // Call base class version
+        animals[i]->AAnimal::makeSound(); // Call base class version
     }
 
     // Clean up
-    for (int i = 0; i < ARRAY_SIZE; ++i) {
+    for (int i = 0; i < ARRAY_SIZE; ++i)
+    {
         delete animals[i];
     }
 
     Display::printColored("AAnimal array test completed.", GREEN);
 }
 
-void testDogDeepCopy() {
-    Dog* dog1 = new Dog();
+void testDogDeepCopy()
+{
+    Dog *dog1 = new Dog();
     dog1->memorizeIdea("Chase the cat");
     dog1->memorizeIdea("Fetch the ball");
 
-    Dog dog2 = *dog1;  // Copy constructor
-    Dog dog3(*dog1);   // Another copy constructor test
+    Dog dog2 = *dog1; // Copy constructor
+    Dog dog3(*dog1);  // Another copy constructor test
 
     assert(dog1->getNextIdea() == "Chase the cat");
     assert(dog2.getNextIdea() == "Chase the cat");
@@ -211,13 +280,14 @@ void testDogDeepCopy() {
     assert(dog3.getNextIdea() == "");
 }
 
-void testCatDeepCopy() {
-    Cat* cat1 = new Cat();
+void testCatDeepCopy()
+{
+    Cat *cat1 = new Cat();
     cat1->memorizeIdea("Chase the mouse");
     cat1->memorizeIdea("Climb the tree");
 
-    Cat cat2 = *cat1;  // Copy constructor
-    Cat cat3(*cat1);   // Another copy constructor test
+    Cat cat2 = *cat1; // Copy constructor
+    Cat cat3(*cat1);  // Another copy constructor test
 
     assert(cat1->getNextIdea() == "Chase the mouse");
     assert(cat2.getNextIdea() == "Chase the mouse");
@@ -259,11 +329,12 @@ void testCatDeepCopy() {
     assert(cat3.getNextIdea() == "");
 }
 
-int main() {
+int main()
+{
     {
-        const AAnimal* j = new Dog();
-        const AAnimal* i = new Cat();
-        delete j;  // should not create a leak
+        const AAnimal *j = new Dog();
+        const AAnimal *i = new Cat();
+        delete j; // should not create a leak
         delete i;
     }
     std::cout << "-------------------------------------" << std::endl;
@@ -272,6 +343,8 @@ int main() {
     testDogOrthodoxCanonicalForm();
     std::cout << "-------------------------------------" << std::endl;
     testCatOrthodoxCanonicalForm();
+    std::cout << "-------------------------------------" << std::endl;
+    testBrainOrthodoxCanonicalForm();
     std::cout << "-------------------------------------" << std::endl;
     testSubjectCase();
     std::cout << "-------------------------------------" << std::endl;

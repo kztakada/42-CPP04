@@ -2,27 +2,33 @@
 
 #include "Display.hpp"
 
+static const std::string className = "WrongCat";
 static const TextColor classColor = BLUE;
 
-WrongCat::WrongCat() : WrongAnimal("WrongCat") {
-    Display::call(this->type, "Default Constructor", classColor);
+WrongCat::WrongCat() : WrongAnimal("WrongCat")
+{
+    Display::call(className, "Default Constructor", classColor);
 }
 
-WrongCat::~WrongCat() { Display::call(this->type, "Destructor", classColor); }
+WrongCat::~WrongCat() { Display::call(className, "Destructor", classColor); }
 
-WrongCat::WrongCat(WrongCat const &other) : WrongAnimal(other) {
-    Display::call(this->type, "Copy Constructor", classColor);
+WrongCat::WrongCat(WrongCat const &other) : WrongAnimal(other)
+{
+    Display::call(className, "Copy Constructor", classColor);
 }
 
-WrongCat &WrongCat::operator=(WrongCat const &other) {
-    if (this != &other) {
+WrongCat &WrongCat::operator=(WrongCat const &other)
+{
+    if (this != &other)
+    {
         WrongAnimal::operator=(other);
     }
-    Display::call(this->type, "Copy Assignment Operator", classColor);
+    Display::call(className, "Copy Assignment Operator", classColor);
     return *this;
 }
 
-void WrongCat::makeSound() const {
-    Display::call(this->type, "makeSound()", classColor);
+void WrongCat::makeSound() const
+{
+    Display::call(className, "makeSound()", classColor);
     std::cout << "Gyuu!" << std::endl;
 }
