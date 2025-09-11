@@ -8,8 +8,10 @@
 #include "IMateriaSource.hpp"
 #include "Ice.hpp"
 #include "MateriaSource.hpp"
+#include "TheFloor.hpp"
 
-void testCharacterOrthodoxCanonicalForm() {
+void testCharacterOrthodoxCanonicalForm()
+{
     const std::string NAME_STR = "CharacterName";
 
     Character char1;
@@ -36,7 +38,8 @@ void testCharacterOrthodoxCanonicalForm() {
         "Character Orthodox Canonical Form tests passed.", GREEN);
 }
 
-void testCureOrthodoxCanonicalForm() {
+void testCureOrthodoxCanonicalForm()
+{
     Cure cure1;
     Cure cure2;
 
@@ -60,7 +63,8 @@ void testCureOrthodoxCanonicalForm() {
     Display::printColored("Cure Orthodox Canonical Form tests passed.", GREEN);
 }
 
-void testIceOrthodoxCanonicalForm() {
+void testIceOrthodoxCanonicalForm()
+{
     Ice ice1;
     Ice ice2;
 
@@ -84,7 +88,8 @@ void testIceOrthodoxCanonicalForm() {
     Display::printColored("Ice Orthodox Canonical Form tests passed.", GREEN);
 }
 
-void testMateriaSourceOrthodoxCanonicalForm() {
+void testMateriaSourceOrthodoxCanonicalForm()
+{
     MateriaSource src1;
     MateriaSource src2;
 
@@ -105,8 +110,9 @@ void testMateriaSourceOrthodoxCanonicalForm() {
         "MateriaSource Orthodox Canonical Form tests passed.", GREEN);
 }
 
-void testMaxLearnMateria() {
-    IMateriaSource* src = new MateriaSource();
+void testMaxLearnMateria()
+{
+    IMateriaSource *src = new MateriaSource();
     src->learnMateria(new Ice());
     src->learnMateria(new Ice());
     src->learnMateria(new Ice());
@@ -114,12 +120,12 @@ void testMaxLearnMateria() {
 
     // This one should not be learned (max is 4)
     src->learnMateria(new Cure());
-    AMateria* ice = src->createMateria("ice");
+    AMateria *ice = src->createMateria("ice");
     assert(ice->getType() == "ice");
     if (ice)
         delete ice;
 
-    AMateria* cure = src->createMateria("cure");
+    AMateria *cure = src->createMateria("cure");
     assert(cure == NULL);
     if (cure)
         delete cure;
@@ -127,23 +133,27 @@ void testMaxLearnMateria() {
     delete src;
 }
 
-void testMaxEquipAndUnequipMateria() {
-    IMateriaSource* src = new MateriaSource();
+void testMaxEquipAndUnequipMateria()
+{
+    IMateriaSource *src = new MateriaSource();
     src->learnMateria(new Ice());
     src->learnMateria(new Cure());
 
-    ICharacter* me = new Character("me");
-    ICharacter* bob = new Character("bob");
+    ICharacter *me = new Character("me");
+    ICharacter *bob = new Character("bob");
 
-    AMateria* tmp;
-    for (int i = 0; i < 10; ++i) {
+    AMateria *tmp;
+    for (int i = 0; i < 10; ++i)
+    {
         tmp = src->createMateria("ice");
         me->equip(tmp);
     }
-    for (int i = 0; i < 10; ++i) {
+    for (int i = 0; i < 10; ++i)
+    {
         me->use(i, *bob);
     }
-    for (int i = 0; i < 10; ++i) {
+    for (int i = 0; i < 10; ++i)
+    {
         me->unequip(i);
     }
 
@@ -152,26 +162,30 @@ void testMaxEquipAndUnequipMateria() {
     delete src;
 }
 
-void testMaxEquipAndUnequipSameMateria() {
-    IMateriaSource* src = new MateriaSource();
-    AMateria* materia = new Ice();
+void testMaxEquipAndUnequipSameMateria()
+{
+    IMateriaSource *src = new MateriaSource();
+    AMateria *materia = new Ice();
     src->learnMateria(materia);
     src->learnMateria(materia);
     src->learnMateria(materia);
     src->learnMateria(materia);
 
-    ICharacter* me = new Character("me");
-    ICharacter* bob = new Character("bob");
+    ICharacter *me = new Character("me");
+    ICharacter *bob = new Character("bob");
 
-    AMateria* tmp;
-    for (int i = 0; i < 10; ++i) {
+    AMateria *tmp;
+    for (int i = 0; i < 10; ++i)
+    {
         tmp = src->createMateria("ice");
         me->equip(tmp);
     }
-    for (int i = 0; i < 10; ++i) {
+    for (int i = 0; i < 10; ++i)
+    {
         me->use(i, *bob);
     }
-    for (int i = 0; i < 10; ++i) {
+    for (int i = 0; i < 10; ++i)
+    {
         me->unequip(i);
     }
 
@@ -180,44 +194,90 @@ void testMaxEquipAndUnequipSameMateria() {
     delete src;
 }
 
-void testInvalidUseByCharacter() {
-    IMateriaSource* src = new MateriaSource();
+void testInvalidUseByCharacter()
+{
+    IMateriaSource *src = new MateriaSource();
     src->learnMateria(new Ice());
     src->learnMateria(new Cure());
 
-    ICharacter* me = new Character("me");
+    ICharacter *me = new Character("me");
 
-    AMateria* tmp;
+    AMateria *tmp;
     tmp = src->createMateria("ice");
     me->equip(tmp);
     tmp = src->createMateria("cure");
     me->equip(tmp);
 
-    ICharacter* bob = new Character("bob");
-    me->use(-1, *bob);    // Invalid index
-    me->use(2, *bob);     // Invalid index
-    me->use(1000, *bob);  // Invalid index
+    ICharacter *bob = new Character("bob");
+    me->use(-1, *bob);   // Invalid index
+    me->use(2, *bob);    // Invalid index
+    me->use(1000, *bob); // Invalid index
 
     delete bob;
     delete me;
     delete src;
 }
 
-int main() {
+void testSingletonTheFloor()
+{
+    TheFloor &floor1 = TheFloor::getInstance();
+    TheFloor &floor2 = TheFloor::getInstance();
+
+    assert(&floor1 == &floor2); // Both references should point to the same instance
+
+    AMateria *m1 = new Ice();
+    AMateria *m2 = new Cure();
+
+    floor1.leaves(m1);
+    floor2.leaves(m2);
+
     {
-        IMateriaSource* src = new MateriaSource();
+        IMateriaSource *src = new MateriaSource();
         src->learnMateria(new Ice());
         src->learnMateria(new Cure());
 
-        ICharacter* me = new Character("me");
+        ICharacter *me = new Character("me");
 
-        AMateria* tmp;
+        AMateria *tmp;
         tmp = src->createMateria("ice");
         me->equip(tmp);
         tmp = src->createMateria("cure");
         me->equip(tmp);
 
-        ICharacter* bob = new Character("bob");
+        ICharacter *bob = new Character("bob");
+        tmp = src->createMateria("ice");
+        bob->equip(tmp);
+        tmp = src->createMateria("cure");
+        bob->equip(tmp);
+
+        me->unequip(0);
+        me->unequip(1);
+        bob->unequip(0);
+        bob->unequip(1);
+
+        delete bob;
+        delete me;
+        delete src;
+    }
+    Display::printColored("TheFloor Singleton tests passed.", GREEN);
+}
+
+int main()
+{
+    {
+        IMateriaSource *src = new MateriaSource();
+        src->learnMateria(new Ice());
+        src->learnMateria(new Cure());
+
+        ICharacter *me = new Character("me");
+
+        AMateria *tmp;
+        tmp = src->createMateria("ice");
+        me->equip(tmp);
+        tmp = src->createMateria("cure");
+        me->equip(tmp);
+
+        ICharacter *bob = new Character("bob");
 
         me->use(0, *bob);
         me->use(1, *bob);
@@ -227,24 +287,27 @@ int main() {
         delete src;
     }
     {
-        std::cout << "-------------------------------------" << std::endl;
+        std::cout << "01-------------------------------------" << std::endl;
         testCharacterOrthodoxCanonicalForm();
-        std::cout << "-------------------------------------" << std::endl;
+        std::cout << "02-------------------------------------" << std::endl;
         testCureOrthodoxCanonicalForm();
-        std::cout << "-------------------------------------" << std::endl;
+        std::cout << "03-------------------------------------" << std::endl;
         testIceOrthodoxCanonicalForm();
-        std::cout << "-------------------------------------" << std::endl;
+        std::cout << "04-------------------------------------" << std::endl;
         testMateriaSourceOrthodoxCanonicalForm();
-        std::cout << "-------------------------------------" << std::endl;
+        std::cout << "05-------------------------------------" << std::endl;
         testMaxLearnMateria();
-        std::cout << "-------------------------------------" << std::endl;
+        std::cout << "06-------------------------------------" << std::endl;
         testMaxEquipAndUnequipMateria();
-        std::cout << "-------------------------------------" << std::endl;
+        std::cout << "07-------------------------------------" << std::endl;
         testMaxEquipAndUnequipSameMateria();
-        std::cout << "-------------------------------------" << std::endl;
+        std::cout << "08-------------------------------------" << std::endl;
         testInvalidUseByCharacter();
+        std::cout << "09-------------------------------------" << std::endl;
+        testSingletonTheFloor();
         std::cout << "-------------------------------------" << std::endl;
     }
+
     Display::printColored("All tests passed successfully.", GREEN);
 
     return 0;
