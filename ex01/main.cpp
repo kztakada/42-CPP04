@@ -58,6 +58,7 @@ void testAnimalOrthodoxCanonicalForm()
 
     // Test copy assignment operator
     animal2 = animal1;
+    assert(animal2.getType() == animal1.getType());
     animal2.makeSound();
 
     // Assert that the objects are equal
@@ -88,6 +89,7 @@ void testCatOrthodoxCanonicalForm()
 
     // Test copy assignment operator
     cat2 = cat1;
+    assert(cat2.getType() == cat1.getType());
     cat2.makeSound();
 
     // Assert that the objects are equal
@@ -115,14 +117,15 @@ void testDogOrthodoxCanonicalForm()
 
     // Test copy constructor
     Dog dog4(dog1);
-    dog4.makeSound();
 
     // Test copy assignment operator
     dog2 = dog1;
+    assert(dog2.getType() == dog1.getType());
+    dog2.makeSound();
 
     // Assert that the objects are equal
     assert(dog1.getType() == dog4.getType());
-    dog2.makeSound();
+    dog4.makeSound();
 
     // Assert that the default constructed object is in a valid state
     assert(dog3.getType() == TYPE_STR);
